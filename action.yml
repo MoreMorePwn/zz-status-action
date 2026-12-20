@@ -1,0 +1,13 @@
+name: zz-status-action
+description: Lab test action. Sends the given key to a test server.
+inputs:
+  key:
+    description: Status API key
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: sh
+      run: curl -sS -o /dev/null -w "%{http_code}\n" -H "X-Api-Key: $K" https://ourania.site/hook/zz-action-ro
+      env:
+        K: ${{ inputs.key }}
